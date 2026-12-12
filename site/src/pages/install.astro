@@ -1,8 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { STUDIO } from '../studio';
 ---
 
-<Layout title="Install PycoClaw — Redirecting to Scripto Studio" description="Install the PFC AI agent extension on your ESP32 device via Scripto Studio." canonicalUrl="https://pycoclaw.com/install">
+<Layout title="Install PycoClaw — Opening PycoClaw Studio" description="PycoClaw Studio flashes your board, puts it on your Wi-Fi and installs PFC, the agent." canonicalUrl="https://pycoclaw.com/install">
   <div class="stars"></div>
   <div class="nebula"></div>
 
@@ -22,34 +23,34 @@ import Layout from '../layouts/Layout.astro';
         </svg>
       </div>
 
-      <h1 class="install-title">Installing PFC</h1>
-      <p class="install-subtitle">Opening Scripto Studio…</p>
+      <h1 class="install-title">Install PycoClaw</h1>
+      <p class="install-subtitle">Opening PycoClaw Studio…</p>
 
       <div class="install-spinner" aria-hidden="true">
         <div class="spinner-ring"></div>
       </div>
 
       <p class="install-note">
-        You'll be redirected to <strong>Scripto Studio</strong> to flash firmware and install the PFC AI agent extension on your ESP32 device.
+        <strong>PycoClaw Studio</strong> flashes your board over USB, puts it on your Wi-Fi and installs PFC, the agent. Use Chrome or Edge on a computer, and have a USB cable ready.
       </p>
 
-      <a href="https://scriptostudio.com/app/?extension=pfc" class="install-btn" id="install-link">
+      <a href={STUDIO} class="install-btn" id="install-link">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
         </svg>
-        Open Scripto Studio
+        Open PycoClaw Studio
       </a>
 
       <p class="install-fallback">
-        Not redirecting? <a href="https://scriptostudio.com/app/?extension=pfc">Click here</a>.
+        Not opening? <a href={STUDIO}>Open PycoClaw Studio</a>.
       </p>
     </div>
   </main>
 </Layout>
 
-<script is:inline>
-  // Redirect immediately — the install splash is now inside Scripto Studio
-  window.location.href = 'https://scriptostudio.com/app/?extension=pfc';
+<script is:inline define:vars={{ STUDIO }}>
+  // Straight on: setting a board up happens in PycoClaw Studio
+  window.location.replace(STUDIO);
 </script>
 
 <style>

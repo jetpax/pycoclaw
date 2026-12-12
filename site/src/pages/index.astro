@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { siTelegram, siGithub } from 'simple-icons';
+import { STUDIO } from '../studio';
 const siIcon = (icon: any) => icon.path;
 ---
 
@@ -97,7 +98,7 @@ const siIcon = (icon: any) => icon.path;
             <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           </div>
           <h3 class="feature-title">One-Click Flash</h3>
-          <p class="feature-desc">Flash your ESP32 from the browser. No toolchain, no terminal, no ESP-IDF. Just click and go.</p>
+          <p class="feature-desc">Flash your board from the browser, in PycoClaw Studio. No toolchain, no terminal, no ESP-IDF. Just click and go.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">
@@ -111,21 +112,21 @@ const siIcon = (icon: any) => icon.path;
             <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M20 15h2"/><path d="M9 2v2"/><path d="M9 20v2"/><path d="M2 9h2"/><path d="M20 9h2"/></svg>
           </div>
           <h3 class="feature-title">Hardware Control</h3>
-          <p class="feature-desc">Control LEDs, displays, sensors directly. LVGL touchscreen UI. GPIO, CAN, I2C — the agent controls the board.</p>
+          <p class="feature-desc">The board describes its own pins and parts, so the agent knows what it has. LEDs, sensors, GPIO, CAN, I2C, and an LVGL touchscreen where there is one.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           </div>
           <h3 class="feature-title">Multi-Channel Chat</h3>
-          <p class="feature-desc">Talk via Telegram, Scripto Studio, or any future channel. Your agent is always listening.</p>
+          <p class="feature-desc">Talk to it in PycoClaw Studio or on Telegram. Your agent is always listening.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M20 12a8 8 0 0 0-8-8v8h8z" opacity="0.5"/></svg>
           </div>
           <h3 class="feature-title">Persistent Memory</h3>
-          <p class="feature-desc">Hybrid TF-IDF + vector search. Remembers across reboots. SD card backed. Your agent knows you.</p>
+          <p class="feature-desc">Hybrid TF-IDF + vector search. Remembers across reboots, on the board's own flash or its SD card. Your agent knows you.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">
@@ -133,6 +134,20 @@ const siIcon = (icon: any) => icon.path;
           </div>
           <h3 class="feature-title">ScriptOs Skills</h3>
           <p class="feature-desc">Install and run skills from <a href="https://scriptohub.ai" target="_blank" rel="noopener">ScriptoHub</a>. The marketplace for embedded AI. The agent writes its own too.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <h3 class="feature-title">An MCP Server</h3>
+          <p class="feature-desc">Every board speaks MCP. Point Claude Code or any other MCP client at it, and it can read the board's hardware, run code on it and leave programs installed.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3 class="feature-title">Yours, On Your Network</h3>
+          <p class="feature-desc">The board connects straight to your browser over your own Wi-Fi, encrypted. No cloud in between, no account. Updates are signed.</p>
         </div>
       </div>
     </section>
@@ -267,7 +282,7 @@ const siIcon = (icon: any) => icon.path;
             </tr>
             <tr>
               <td class="feature-name">Chat Channels</td>
-              <td class="highlight-col">Studio + Telegram (Extensible)</td>
+              <td class="highlight-col">PycoClaw Studio + Telegram (Extensible)</td>
               <td>14+ channels</td>
               <td>9 channels</td>
               <td>6 channels</td>
@@ -303,7 +318,7 @@ const siIcon = (icon: any) => icon.path;
             </tr>
             <tr>
               <td class="feature-name">Binary / Footprint</td>
-              <td class="highlight-col">~2 MB firmware</td>
+              <td class="highlight-col">~3 MB firmware</td>
               <td>~28 MB dist</td>
               <td>Scripts (~4K LoC)</td>
               <td>~8 MB binary</td>
@@ -343,7 +358,7 @@ const siIcon = (icon: any) => icon.path;
           <span class="pwa-tagline">Agent Skills — Discovered Autonomously</span>
           <p class="pwa-desc">A growing library of <strong>ScriptOs</strong> skill packs that your agent can search, discover, and install on its own — sensor drivers, hardware integrations, display widgets, and more. No manual setup; the agent finds what it needs.</p>
           <div class="pwa-screenshot">
-            <img src="/scriptohub.png" alt="ScriptoHub — browse and install MicroPython skills and drivers" loading="lazy" />
+            <img src="/scriptohub.png" alt="ScriptoHub's ScriptOs in PycoClaw Studio: skills and drivers to browse and install" loading="lazy" />
           </div>
           <a href="https://scriptohub.ai" class="pwa-btn" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
@@ -353,23 +368,23 @@ const siIcon = (icon: any) => icon.path;
       </div>
     </section>
 
-    <!-- Scripto Studio PWA -->
-    <section class="pwa-section">
+    <!-- PycoClaw Studio -->
+    <section class="pwa-section" id="studio">
       <h2 class="section-title">
-        <span class="accent-marker">⟩</span> Scripto Studio
+        <span class="accent-marker">⟩</span> PycoClaw Studio
       </h2>
       <div class="pwa-card">
         <div class="pwa-info">
-          <span class="pwa-tagline">Your Workshop — Everywhere</span>
-          <p class="pwa-desc">Flash, configure, and chat with your device from any browser. Works on macOS, Windows, Linux, and <strong>iPadOS</strong> via WebRTC/WebREPL.</p>
+          <span class="pwa-tagline">Install It, Set It Up, Talk To It</span>
+          <p class="pwa-desc">PycoClaw Studio flashes your board over USB, puts it on your Wi-Fi and installs <strong>PFC</strong>, the agent. Give it a model, and chat. It is <a href="https://scriptostudio.com" target="_blank" rel="noopener">Scripto Studio</a> under PycoClaw's name, so the editor, files, terminal and debugger are there when you want them.</p>
           <div class="pwa-screenshot">
-            <img src="/screenshot.png" alt="Scripto Studio — MicroPython IDE with AI agent chat" loading="lazy" />
+            <img src="/screenshot.png" alt="PycoClaw Studio: PFC's chat beside the board it runs on, with Studio's editor and tools in the sidebar" loading="lazy" />
           </div>
-          <a href="https://scriptostudio.com" class="pwa-btn" target="_blank" rel="noopener">
+          <a href={STUDIO} class="pwa-btn" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            Open Scripto Studio
+            Open PycoClaw Studio
           </a>
-          <span class="pwa-meta">Progressive Web App · No install required · Any platform</span>
+          <span class="pwa-meta">Chrome or Edge on a computer · Nothing to install</span>
         </div>
       </div>
     </section>
@@ -384,14 +399,14 @@ const siIcon = (icon: any) => icon.path;
         <span class="cta-sub">Browse skills & apps</span>
       </a>
 
-      <a href="https://scriptostudio.com" class="cta cta-studio" target="_blank" rel="noopener">
+      <a href={STUDIO} class="cta cta-studio" target="_blank" rel="noopener">
         <svg class="cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="3" width="20" height="14" rx="2"/>
           <line x1="8" y1="21" x2="16" y2="21"/>
           <line x1="12" y1="17" x2="12" y2="21"/>
         </svg>
-        <span class="cta-label">Scripto Studio</span>
-        <span class="cta-sub">Open the IDE</span>
+        <span class="cta-label">PycoClaw Studio</span>
+        <span class="cta-sub">Set up a board</span>
       </a>
 
       <a href="https://github.com/jetpax/pycoclaw" class="cta cta-github" target="_blank" rel="noopener">
@@ -416,7 +431,7 @@ const siIcon = (icon: any) => icon.path;
       <nav class="footer-nav">
         <a href="https://scriptohub.ai" target="_blank" rel="noopener">ScriptoHub</a>
         <span class="footer-separator">·</span>
-        <a href="https://scriptostudio.com" target="_blank" rel="noopener">Scripto Studio</a>
+        <a href={STUDIO} target="_blank" rel="noopener">PycoClaw Studio</a>
         <span class="footer-separator">·</span>
         <a href="https://github.com/jetpax/pycoclaw" target="_blank" rel="noopener">GitHub</a>
         <span class="footer-separator">·</span>
@@ -424,7 +439,7 @@ const siIcon = (icon: any) => icon.path;
         <span class="footer-separator">·</span>
         <a href="https://usrobotiqs.com" target="_blank" rel="noopener">USRobotIQ</a>
       </nav>
-      <p>Inspired by <a href="https://openclaw.ai" target="_blank" rel="noopener">OpenClaw</a>. Powered by PFC and <a href="https://scriptostudio.com" target="_blank" rel="noopener">Scripto Studio</a>.</p>
+      <p>Inspired by <a href="https://openclaw.ai" target="_blank" rel="noopener">OpenClaw</a>. Powered by <a href="https://github.com/jetpax/PFC" target="_blank" rel="noopener">PFC</a>, <a href="https://github.com/jetpax/botiq" target="_blank" rel="noopener">botIQ</a> and <a href="https://scriptostudio.com" target="_blank" rel="noopener">Scripto Studio</a>.</p>
       <p class="disclaimer">PycoClaw is a product of USRobotIQ. Not affiliated with Anthropic or OpenAI.</p>
     </footer>
   </main>
