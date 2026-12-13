@@ -219,7 +219,7 @@ async def main():
     said = await pair({'pair': True})
     check('pairing gives the name of the board, the path and the key',
           said['pairing'] == 'wss://pybot-test.local/browser/extension#' + KEY and said['host'] == 'pybot-test.local', said)
-    check('and the certificate the computer must trust', said['certificate'].startswith('-----BEGIN CERTIFICATE-----'))
+    check('and the certificate Chrome must trust', said['certificate'].startswith('-----BEGIN CERTIFICATE-----'))
 
     rig = await asyncio.create_subprocess_exec(
         'node', os.path.join(APP, 'dev', 'stand_in.mjs'), '--stdio', '--key', KEY,

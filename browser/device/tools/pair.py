@@ -5,8 +5,8 @@ dict(
         description=(
             "Whether a Chrome is paired with this board through the OpenClaw extension, and connected. "
             "pair gives what pairing needs: the pairing string to paste into the extension, which is a "
-            "password, the board's name in it, and the board's certificate, which the computer must "
-            "trust first. forget unpairs the browser."
+            "password, the board's name in it, and the board's certificate, which Chrome must trust "
+            "first. forget unpairs the browser."
         ),
         effects=dict(readOnly=False, destructive=False, openWorld=False),
     ),

@@ -17,8 +17,8 @@ the server is up, and keeps the connection (keep()).
 The pairing key is 64 hex characters, made on the board and kept in /settings/browser.json,
 apart from the App's files, so an update keeps it. The string the person pastes into the extension (Settings, Advanced manual pairing) is
 wss://<name>.local/browser/extension#<key>, and is a password. The name is the one on the
-board's certificate, and the computer has to trust that certificate itself: Chrome gives an
-extension no way past a certificate warning.
+board's certificate, and Chrome has to trust that certificate itself (imported in its
+certificate manager): Chrome gives an extension no way past a certificate warning.
 """
 
 import asyncio
@@ -165,7 +165,7 @@ def own_name():
 
 def certificate():
     """The board's own certificate, as PEM. An extension can't use the exception a person
-    gives Chrome on its warning page, so the computer itself has to trust this once."""
+    gives Chrome on its warning page, so Chrome has to trust this once."""
     try:
         from lib.sys import settings
         path = settings.get("server.https_cert_file", "/certs/servercert.pem")

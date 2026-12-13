@@ -3,11 +3,14 @@
  * OpenClaw's Chrome extension, so an agent on the board (PFC) can work on the tabs they share.
  *
  * Everything goes through the board's browser_pair tool. An extension can't use the exception
- * a person makes on Chrome's certificate warning page, so the computer has to trust the
- * board's own certificate once: the page hands out the certificate and the command for it.
+ * a person makes on Chrome's certificate warning page, so Chrome has to trust the board's own
+ * certificate once: the page hands it out, to import in Chrome's certificate manager (the same
+ * steps on every system). The certificate names this board alone and can't vouch for anything
+ * else (Studio's setup makes it with cA false, server use only).
  */
 
 const STORE = 'https://chromewebstore.google.com/detail/openclaw/kcdjddhmeafeomebliikmbpblkmkfoig'
+const CERTS = 'chrome://certificate-manager'   // a page can't open it: the person pastes it
 
 export default function App(studio) {
   const { html, signal, device, ui, Panel, toast } = studio
@@ -31,19 +34,12 @@ export default function App(studio) {
   const copy = (text, what) => navigator.clipboard.writeText(text).then(() => toast(`${what} copied`))
   const certFile = host => `${host}.crt`
   function download(p) {
-    const url = URL.createObjectURL(new Blob([p.certificate], { type: 'application/x-x509-ca-cert' }))
+    const url = URL.createObjectURL(new Blob([p.certificate], { type: 'application/pkix-cert' }))
     const a = document.createElement('a')
     a.href = url
     a.download = certFile(p.host)
     a.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
-  }
-  // The command that has this computer trust the certificate, for its system
-  function trust(host) {
-    const file = certFile(host)
-    if (/Mac/i.test(navigator.platform)) return `security add-trusted-cert -r trustRoot -p ssl -k ~/Library/Keychains/login.keychain-db ~/Downloads/${file}`
-    if (/Win/i.test(navigator.platform)) return `certutil -user -addstore Root "%USERPROFILE%\\Downloads\\${file}"`
-    return `certutil -d sql:$HOME/.pki/nssdb -A -t "P,," -n ${host} -i ~/Downloads/${file}`
   }
 
   function browserPanel() {
@@ -69,11 +65,11 @@ export default function App(studio) {
           <${ui.Card} title="Pairing">
             <ol class="br-steps">
               <li>Add the OpenClaw extension to Chrome, from the <a href=${STORE} target="_blank" rel="noopener">Chrome Web Store</a>.</li>
-              <li>Have this computer trust the certificate of this board, once: Chrome's warning page isn't enough for an extension. Download the certificate, then run this in a terminal.
-                <code class="br-code">${trust(p.host)}</code>
+              <li>Have Chrome trust this board's certificate, once: Chrome's warning page isn't enough for an extension. The certificate names this board alone. Download it, then open this address in a new tab, choose Local certificates, then Installed by you, and under Trusted certificates choose Import and pick ${certFile(p.host)}.
+                <code class="br-code">${CERTS}</code>
                 <div class="br-actions">
                   <${ui.Button} variant="quiet" onClick=${() => download(p)}>Download the certificate<//>
-                  <${ui.Button} variant="quiet" onClick=${() => copy(trust(p.host), 'Command')}>Copy the command<//>
+                  <${ui.Button} variant="quiet" onClick=${() => copy(CERTS, 'Address')}>Copy the address<//>
                 </div></li>
               <li>In the extension's settings, paste the pairing string into Advanced manual pairing and press Pair manually. Keep the string private: it is a password.
                 <div class="br-actions"><${ui.Button} variant="quiet" onClick=${() => copy(p.pairing, 'Pairing string')}>Copy the pairing string<//></div></li>
