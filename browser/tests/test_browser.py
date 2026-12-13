@@ -203,6 +203,16 @@ async def main():
         return await (look if action in ('status', 'tabs', 'snapshot', 'text') else act)(args)
 
     check('with no browser, status says so', 'not connected' in await browser({'action': 'status'}))
+    route = ws.route
+    del ws.route
+    try:
+        relay.pairing()
+        refused = ''
+    except relay.RelayError as e:
+        refused = str(e)
+    check('on firmware without the path, pairing says it needs an update',
+          'needs an update' in refused and relay.status()['routable'] is False, refused)
+    ws.route = route
     check('the relay opens its path with the extension\'s subprotocol',
           relay.start() and ws.routes.get('/browser/extension', ('',))[0] == 'openclaw-extension-relay.v2')
     callback = ws.routes['/browser/extension'][1]

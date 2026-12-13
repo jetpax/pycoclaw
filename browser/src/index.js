@@ -58,11 +58,12 @@ export default function App(studio) {
           <${ui.Card} title="Your Chrome" actions=${chip}>
             <p class="br-note">An agent on this board, such as PFC, can work on pages in your own Chrome, signed in as you, through the OpenClaw extension. It reaches only the tabs you share with it there, and it acts on them only when you ask in a chat or give a job a standing order.</p>
             ${b.connected ? html`<p class="br-note">${b.browser}, OpenClaw extension ${b.extension} · ${b.tabs} ${b.tabs === 1 ? 'tab' : 'tabs'} shared</p>` : null}
+            ${b.routable === false ? html`<p class="br-note">This board's firmware can't take a browser yet: it needs a firmware update that has it.</p>` : html`
             <div class="br-actions">
               <${ui.Button} disabled=${busy.value} onClick=${() => ask({ pair: true })}>${b.paired ? 'Show the pairing steps' : 'Pair a browser'}<//>
               ${b.paired ? html`<${ui.Button} variant="quiet" disabled=${busy.value}
                 onClick=${() => { if (confirm('Unpair the browser from this board?')) { steps.value = null; ask({ forget: true }) } }}>Unpair<//>` : null}
-            </div>
+            </div>`}
           <//>
           ${p ? html`
           <${ui.Card} title="Pairing">

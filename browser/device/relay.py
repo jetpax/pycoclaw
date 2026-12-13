@@ -175,9 +175,18 @@ def certificate():
         return f.read()
 
 
+def routable():
+    """Whether the board's firmware can open a second WebSocket path (pyDirect's
+    wsserver.route, in firmware built from pyDirect master dc1742c5 on)."""
+    import wsserver
+    return hasattr(wsserver, "route")
+
+
 def pairing(host=None):
     """The string to paste into the extension: the board by the name on its certificate
     (or `host`), the path and the key. Makes the key the first time."""
+    if not routable():
+        raise RelayError("This board's firmware has no path for a browser to dial: it needs an update")
     host = host or own_name()
     stored = _read()
     if not (isinstance(stored.get("key"), str) and len(stored["key"]) == 64):
@@ -340,6 +349,10 @@ async def keep():
     been made, take away clients that haven't proved the key, and send the browser a frame
     every so often."""
     import wsserver
+    if not routable():
+        log("warning", "browser relay: this firmware has no wsserver.route, so no browser can pair",
+            source="browser")
+        return
     waited = 0
     while True:
         await asyncio.sleep(5)
@@ -368,8 +381,6 @@ def start():
     if key() is None:
         return False
     import wsserver
-    if not hasattr(wsserver, "route"):
-        raise RelayError("This board's firmware has no path for a browser to dial")
     wsserver.route(PATH, PROTOCOL, _on_event)
     if not _state["routed"]:
         _state["routed"] = True
@@ -379,6 +390,7 @@ def start():
 
 def status():
     return {
+        "routable": routable(),
         "paired": key() is not None,
         "connected": _state["active"] is not None,
         "browser": _state["browser"].get("browser"),
