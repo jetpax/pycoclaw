@@ -1,7 +1,7 @@
 {
   "name": "Browser",
   "id": "browser",
-  "version": [0, 1, 1],
+  "version": [0, 1, 2],
   "author": "JetPax",
   "description": "Lets an agent on the board, such as PFC, work on tabs of your own Chrome through the OpenClaw extension: read a page, fill in a form, post.",
   "icon": "world",
