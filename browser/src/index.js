@@ -4,13 +4,15 @@
  *
  * Everything goes through the board's browser_pair tool. An extension can't use the exception
  * a person makes on Chrome's certificate warning page, so Chrome has to trust the board's own
- * certificate once: the page hands it out, to import in Chrome's certificate manager (the same
- * steps on every system). The certificate names this board alone and can't vouch for anything
+ * certificate once: the page hands it out, to import in Chrome's certificate manager under
+ * Installed by you (the same steps on every system). The certificate names this board alone and can't vouch for anything
  * else (Studio's setup makes it with cA false, server use only).
  */
 
 const STORE = 'https://chromewebstore.google.com/detail/openclaw/kcdjddhmeafeomebliikmbpblkmkfoig'
-const CERTS = 'chrome://certificate-manager'   // a page can't open it: the person pastes it
+// Chrome's Installed by you page. A page can't open or link to chrome:// addresses, so the
+// person pastes it
+const CERTS = 'chrome://certificate-manager/localcerts/usercerts'
 
 export default function App(studio) {
   const { html, signal, device, ui, Panel, toast } = studio
@@ -65,7 +67,7 @@ export default function App(studio) {
           <${ui.Card} title="Pairing">
             <ol class="br-steps">
               <li>Add the OpenClaw extension to Chrome, from the <a href=${STORE} target="_blank" rel="noopener">Chrome Web Store</a>.</li>
-              <li>Have Chrome trust this board's certificate, once: Chrome's warning page isn't enough for an extension. The certificate names this board alone. Download it, then open this address in a new tab, choose Local certificates, then Installed by you, and under Trusted certificates choose Import and pick ${certFile(p.host)}.
+              <li>Have Chrome trust this board's certificate, once: Chrome's warning page isn't enough for an extension. The certificate names this board alone. Download it, then open this address in a new tab, and under Trusted certificates choose Import and pick ${certFile(p.host)}.
                 <code class="br-code">${CERTS}</code>
                 <div class="br-actions">
                   <${ui.Button} variant="quiet" onClick=${() => download(p)}>Download the certificate<//>
