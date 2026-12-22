@@ -105,7 +105,7 @@ const siIcon = (icon: any) => icon.path;
             <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
           </div>
           <h3 class="feature-title">Full Agent Loop</h3>
-          <p class="feature-desc">Complete OpenClaw reasoning engine: recursive tool calls, context compaction, dual-loop architecture. C-native SSE streaming for real-time token delivery.</p>
+          <p class="feature-desc">Complete OpenClaw reasoning engine: recursive tool calls, steering mid-run, OpenClaw's retries and error handling, compaction and <code>/stop</code>. C-native SSE streaming for real-time token delivery.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">
@@ -119,14 +119,46 @@ const siIcon = (icon: any) => icon.path;
             <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           </div>
           <h3 class="feature-title">Multi-Channel Chat</h3>
-          <p class="feature-desc">Talk to it in PycoClaw Studio or on Telegram. Your agent is always listening.</p>
+          <p class="feature-desc">Talk to it in PycoClaw Studio or on Telegram, one to one or in a group. Only the people you allow get an answer.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M20 12a8 8 0 0 0-8-8v8h8z" opacity="0.5"/></svg>
           </div>
           <h3 class="feature-title">Persistent Memory</h3>
-          <p class="feature-desc">Hybrid TF-IDF + vector search. Remembers across reboots, on the board's own flash or its SD card. Your agent knows you.</p>
+          <p class="feature-desc">Hybrid keyword + vector search, with OpenClaw's recency decay and MMR. Remembers across reboots, on the board's own flash or its SD card. Your agent knows you.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-badge">New</span>
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg>
+          </div>
+          <h3 class="feature-title">Dreaming</h3>
+          <p class="feature-desc">Each night it goes over the day's notes and conversations in OpenClaw's light, REM and deep phases. What keeps coming up moves to long-term memory, and it writes a dream diary you can read in Studio.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-badge">New</span>
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
+          </div>
+          <h3 class="feature-title">Voice</h3>
+          <p class="feature-desc">Talk to it live, over WebRTC. The board cancels its own echo, so you can cut in mid-sentence, as on the <a href="https://niblings.ai" target="_blank" rel="noopener">Niblings</a> puck. A model that can hear gets your voice itself, not a transcript. Voice notes on Telegram too.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-badge">New</span>
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>
+          </div>
+          <h3 class="feature-title">Automations</h3>
+          <p class="feature-desc">Scheduled jobs and a proactive check every 30 minutes, with OpenClaw's retries, failure alerts and active hours. Script jobs run MicroPython on each tick, with no model call at all.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-badge">New</span>
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
+          </div>
+          <h3 class="feature-title">Models Your Way</h3>
+          <p class="feature-desc">A model for each kind of turn, fallbacks when a provider fails, and a monthly budget that moves to a cheaper model. <code>/think</code> sets how hard it reasons. Even a small model on your phone, over Bluetooth.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">
@@ -155,193 +187,199 @@ const siIcon = (icon: any) => icon.path;
     <!-- How It Compares -->
     <section class="comparison">
       <h2 class="section-title">
-        <span class="accent-marker">⟩</span> How It Compares
+        <span class="accent-marker">⟩</span> PycoClaw and OpenClaw
       </h2>
-      <p class="comparison-intro">PycoClaw brings full OpenClaw agent parity to embedded hardware — something no other project achieves. <strong>Scripted runtimes</strong> let you modify agent behaviour live on the device; compiled binaries require a rebuild.</p>
+      <p class="comparison-intro">PycoClaw brings full OpenClaw agent parity to embedded hardware — something no other project achieves. It was built up over many months by watching how OpenClaw behaves, and last checked against it in December 2026.</p>
       <div class="comparison-table-wrapper">
         <table class="comparison-table">
+          <colgroup>
+            <col class="col-feature" />
+            <col />
+            <col />
+          </colgroup>
           <thead>
             <tr>
-              <th>Feature</th>
+              <th></th>
               <th class="highlight-col">PycoClaw</th>
               <th>OpenClaw</th>
-              <th>Nanobot</th>
-              <th>PicoClaw</th>
-              <th>NullClaw</th>
-              <th>MimiClaw</th>
             </tr>
           </thead>
           <tbody>
+            <tr class="group-row"><th colspan="3">Platform</th></tr>
             <tr>
-              <td class="feature-name">Approach</td>
-              <td class="highlight-col"><span class="approach-tag scripted">🔧 Scripted</span></td>
-              <td><span class="approach-tag scripted">🔧 Scripted</span></td>
-              <td><span class="approach-tag scripted">🔧 Scripted</span></td>
-              <td><span class="approach-tag compiled">⚙️ Compiled</span></td>
-              <td><span class="approach-tag compiled">⚙️ Compiled</span></td>
-              <td><span class="approach-tag compiled">⚙️ Compiled</span></td>
-            </tr>
-            <tr>
-              <td class="feature-name">Runtime</td>
-              <td class="highlight-col"><strong>MicroPython</strong></td>
-              <td>Node.js (server)</td>
-              <td>Python (server)</td>
-              <td>Go (binary)</td>
-              <td>Zig (static)</td>
-              <td>C (ESP32)</td>
-            </tr>
-            <tr>
-              <td class="feature-name">Runtime Modifiable</td>
-              <td class="highlight-col"><span class="check">✓</span> Live on device</td>
-              <td><span class="check">✓</span> Hot reload</td>
-              <td><span class="check">✓</span> Edit &amp; restart</td>
-              <td><span class="cross">✗</span> Rebuild</td>
-              <td><span class="cross">✗</span> Rebuild</td>
-              <td><span class="cross">✗</span> Reflash</td>
+              <td class="feature-name">Runs on</td>
+              <td class="highlight-col"><strong>A $5 ESP32, in MicroPython</strong></td>
+              <td>A computer or server, in Node.js</td>
             </tr>
             <tr>
               <td class="feature-name">Install</td>
-              <td class="highlight-col"><strong>One-click web flash</strong></td>
-              <td><code>npm i -g</code></td>
-              <td><code>pip install</code></td>
-              <td><code>make install</code></td>
-              <td><code>zig build</code></td>
-              <td>ESP-IDF build</td>
+              <td class="highlight-col"><strong>One-click flash in the browser</strong></td>
+              <td><code>npm i -g openclaw</code></td>
             </tr>
             <tr>
-              <td class="feature-name">Agent Loop</td>
-              <td class="highlight-col"><span class="check">✓</span> Full dual-loop</td>
-              <td><span class="check">✓</span> Full dual-loop</td>
-              <td><span class="check">✓</span> Full</td>
-              <td><span class="check">✓</span> Full</td>
-              <td><span class="check">✓</span> Full</td>
-              <td><span class="check">✓</span> Basic ReAct</td>
+              <td class="feature-name">Change it live</td>
+              <td class="highlight-col"><span class="check">✓</span> On the device, no rebuild</td>
+              <td><span class="check">✓</span> Hot reload</td>
             </tr>
             <tr>
-              <td class="feature-name">Streaming</td>
-              <td class="highlight-col"><span class="check">✓</span> <strong>C-native SSE</strong></td>
-              <td><span class="check">✓</span> SSE</td>
-              <td><span class="check">✓</span> SSE</td>
-              <td><span class="cross">✗</span></td>
-              <td><span class="check">✓</span> SSE</td>
-              <td><span class="cross">✗</span></td>
-            </tr>
-            <tr>
-              <td class="feature-name">Tool Calling</td>
-              <td class="highlight-col"><span class="check">✓</span> Recursive</td>
-              <td><span class="check">✓</span> Recursive</td>
-              <td><span class="check">✓</span> Yes</td>
-              <td><span class="check">✓</span> Yes</td>
-              <td><span class="check">✓</span> 18+ tools</td>
-              <td><span class="check">✓</span> 5 tools</td>
-            </tr>
-            <tr>
-              <td class="feature-name">Sub-Agents</td>
-              <td class="highlight-col"><span class="check">✓</span> bg_tasks</td>
-              <td><span class="check">✓</span> sessions_spawn</td>
-              <td><span class="check">✓</span> Subagent</td>
-              <td><span class="check">✓</span> Spawn tool</td>
-              <td><span class="check">✓</span> Subagents</td>
-              <td><span class="cross">✗</span></td>
-            </tr>
-            <tr>
-              <td class="feature-name">Multi-Model</td>
-              <td class="highlight-col"><span class="check">✓</span> Provider routing</td>
-              <td><span class="check">✓</span> Failover + routing</td>
-              <td><span class="check">✓</span> 16+ providers</td>
-              <td><span class="check">✓</span> model_list</td>
-              <td><span class="check">✓</span> 22+ providers</td>
-              <td>2 providers</td>
-            </tr>
-            <tr>
-              <td class="feature-name">Memory</td>
-              <td class="highlight-col"><span class="check">✓</span> Hybrid TF-IDF + Vector</td>
-              <td><span class="check">✓</span> Vector DB</td>
-              <td>Basic file</td>
-              <td>MEMORY.md</td>
-              <td><span class="check">✓</span> FTS5 + Vector</td>
-              <td>MEMORY.md only</td>
-            </tr>
-            <tr>
-              <td class="feature-name">Context Compaction</td>
-              <td class="highlight-col"><span class="check">✓</span> LLM summarization</td>
-              <td><span class="check">✓</span> LLM summarization</td>
-              <td><span class="cross">✗</span></td>
-              <td><span class="cross">✗</span></td>
-              <td><span class="check">✓</span> Auto</td>
-              <td><span class="cross">✗</span></td>
-            </tr>
-            <tr>
-              <td class="feature-name">Heartbeat / Cron</td>
-              <td class="highlight-col"><span class="check">✓</span> Full parity</td>
-              <td><span class="check">✓</span> Full</td>
-              <td><span class="check">✓</span> Full</td>
-              <td><span class="check">✓</span> Full</td>
-              <td><span class="check">✓</span> Full</td>
-              <td><span class="check">✓</span> Basic</td>
-            </tr>
-            <tr>
-              <td class="feature-name">Chat Channels</td>
-              <td class="highlight-col">PycoClaw Studio + Telegram (Extensible)</td>
-              <td>14+ channels</td>
-              <td>9 channels</td>
-              <td>6 channels</td>
-              <td>18 channels</td>
-              <td>Telegram only</td>
-            </tr>
-            <tr>
-              <td class="feature-name">Hardware Control</td>
-              <td class="highlight-col"><span class="check">✓</span> GPIO, LVGL, CAN</td>
-              <td><span class="cross">✗</span></td>
-              <td><span class="cross">✗</span></td>
-              <td><span class="cross">✗</span></td>
-              <td>Serial, GPIO, Arduino</td>
-              <td>Basic GPIO</td>
-            </tr>
-            <tr>
-              <td class="feature-name">Display UI</td>
-              <td class="highlight-col"><span class="check">✓</span> LVGL touchscreen</td>
-              <td>Canvas (A2UI)</td>
-              <td><span class="cross">✗</span></td>
-              <td><span class="cross">✗</span></td>
-              <td><span class="cross">✗</span></td>
-              <td><span class="cross">✗</span></td>
-            </tr>
-            <tr>
-              <td class="feature-name">Skills / Plugins</td>
-              <td class="highlight-col"><span class="check">✓</span> ScriptoHub</td>
-              <td><span class="check">✓</span> ClawHub</td>
-              <td><span class="check">✓</span> ClawHub</td>
-              <td><span class="check">✓</span> ClawHub</td>
-              <td><span class="check">✓</span> Skill packs</td>
-              <td><span class="cross">✗</span></td>
-            </tr>
-            <tr>
-              <td class="feature-name">Binary / Footprint</td>
-              <td class="highlight-col">~3 MB firmware</td>
-              <td>~28 MB dist</td>
-              <td>Scripts (~4K LoC)</td>
-              <td>~8 MB binary</td>
-              <td>678 KB binary</td>
-              <td>~1 MB firmware</td>
+              <td class="feature-name">Footprint</td>
+              <td class="highlight-col"><strong>~3.5 MB firmware</strong></td>
+              <td>~360 MB package, before its dependencies</td>
             </tr>
             <tr>
               <td class="feature-name">Power</td>
-              <td class="highlight-col"><strong>0.5W USB</strong></td>
-              <td>~15W server</td>
-              <td>~15W server</td>
-              <td>~2W SBC</td>
-              <td>~2W SBC</td>
-              <td>0.5W USB</td>
+              <td class="highlight-col"><strong>0.5 W from USB</strong></td>
+              <td>~15 W server</td>
             </tr>
             <tr>
               <td class="feature-name">Cost</td>
               <td class="highlight-col"><strong>$5 + API keys</strong></td>
               <td>Server + API keys</td>
-              <td>Server + API keys</td>
-              <td>$10 + API keys</td>
-              <td>$5 + API keys</td>
-              <td>$5 + API keys</td>
+            </tr>
+
+            <tr class="group-row"><th colspan="3">Agent</th></tr>
+            <tr>
+              <td class="feature-name">Agent loop</td>
+              <td class="highlight-col"><span class="check">✓</span> Steering, follow-ups, queue modes</td>
+              <td><span class="check">✓</span> Steering, follow-ups, queue modes</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Streaming</td>
+              <td class="highlight-col"><span class="check">✓</span> <strong>C-native SSE</strong></td>
+              <td><span class="check">✓</span> SSE</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Tool calls</td>
+              <td class="highlight-col"><span class="check">✓</span> Recursive, with a repeat guard</td>
+              <td><span class="check">✓</span> Recursive, with a repeat guard</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Errors and retries</td>
+              <td class="highlight-col"><span class="check">✓</span> 17 error classes, jittered backoff</td>
+              <td><span class="check">✓</span> 17 error classes, jittered backoff</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Commands</td>
+              <td class="highlight-col"><span class="check">✓</span> <code>/think</code> <code>/model</code> <code>/stop</code> <code>/new</code> <code>/compact</code> <code>/status</code></td>
+              <td><span class="check">✓</span> The same, and many more</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Compaction</td>
+              <td class="highlight-col"><span class="check">✓</span> Checkpoint summaries, memory flushed first</td>
+              <td><span class="check">✓</span> Checkpoint summaries, memory flushed first</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Subagents</td>
+              <td class="highlight-col"><span class="check">✓</span> Spawn, steer, wait, kill: 1 level, 3 at once</td>
+              <td><span class="check">✓</span> 5 levels, 5 at once</td>
+            </tr>
+
+            <tr class="group-row"><th colspan="3">Memory</th></tr>
+            <tr>
+              <td class="feature-name">Search</td>
+              <td class="highlight-col"><span class="check">✓</span> TF-IDF + vectors, recency decay, MMR</td>
+              <td><span class="check">✓</span> BM25 + vectors, recency decay, MMR</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Dreaming</td>
+              <td class="highlight-col"><span class="check">✓</span> Light, REM and deep phases each night, and a dream diary</td>
+              <td><span class="check">✓</span> Light, REM and deep phases, and a dream diary</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Workspace files</td>
+              <td class="highlight-col"><span class="check">✓</span> AGENTS, SOUL, USER, IDENTITY, MEMORY</td>
+              <td><span class="check">✓</span> The same files</td>
+            </tr>
+
+            <tr class="group-row"><th colspan="3">Automations</th></tr>
+            <tr>
+              <td class="feature-name">Schedules</td>
+              <td class="highlight-col">At, every, daily</td>
+              <td>At, every, cron expressions</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Proactive check</td>
+              <td class="highlight-col"><span class="check">✓</span> A job every 30 minutes</td>
+              <td><span class="check">✓</span> A job every 30 minutes</td>
+            </tr>
+            <tr>
+              <td class="feature-name">When a job fails</td>
+              <td class="highlight-col"><span class="check">✓</span> Retries, tells the owner, active hours</td>
+              <td><span class="check">✓</span> Retries, tells the owner, active hours</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Jobs with no model</td>
+              <td class="highlight-col"><span class="check">✓</span> <strong>MicroPython, with the hardware</strong></td>
+              <td><span class="check">✓</span> Headless JavaScript</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Event rules</td>
+              <td class="highlight-col"><span class="check">✓</span> <code>router_rules.json</code></td>
+              <td><span class="check">✓</span> Hook mappings</td>
+            </tr>
+
+            <tr class="group-row"><th colspan="3">Models</th></tr>
+            <tr>
+              <td class="feature-name">Providers</td>
+              <td class="highlight-col">OpenAI-compatible, Anthropic, Gemini, OpenRouter, and a phone's own model over Bluetooth</td>
+              <td>About a hundred, as plugins</td>
+            </tr>
+            <tr>
+              <td class="feature-name">A model per turn</td>
+              <td class="highlight-col"><span class="check">✓</span> For chat, jobs, subagents, the proactive check</td>
+              <td><span class="check">✓</span> Per agent and per job</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Fallbacks</td>
+              <td class="highlight-col"><span class="check">✓</span> A chain for each provider</td>
+              <td><span class="check">✓</span> A chain for each agent</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Thinking</td>
+              <td class="highlight-col"><span class="check">✓</span> <code>/think</code>, off to ultra</td>
+              <td><span class="check">✓</span> <code>/think</code>, off to ultra</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Monthly budget</td>
+              <td class="highlight-col"><span class="check">✓</span> <strong>Moves to a cheaper model</strong></td>
+              <td><span class="cross">✗</span></td>
+            </tr>
+
+            <tr class="group-row"><th colspan="3">Channels and hardware</th></tr>
+            <tr>
+              <td class="feature-name">Chat</td>
+              <td class="highlight-col">PycoClaw Studio, Telegram</td>
+              <td>30+ channels</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Voice</td>
+              <td class="highlight-col"><span class="check">✓</span> <strong>Live calls with the board itself over WebRTC</strong>, echo cancelled so you can cut in; it hears your voice, not a transcript; voice notes on Telegram</td>
+              <td><span class="check">✓</span> Talk mode on phones, computers and watches; voice notes transcribed</td>
+            </tr>
+            <tr>
+              <td class="feature-name">MCP</td>
+              <td class="highlight-col"><span class="check">✓</span> A client, and <strong>every board is a server</strong></td>
+              <td><span class="check">✓</span> A client, and <code>openclaw mcp serve</code></td>
+            </tr>
+            <tr>
+              <td class="feature-name">Hardware</td>
+              <td class="highlight-col"><span class="check">✓</span> <strong>GPIO, I²C, SPI, CAN, USB, mics and speaker</strong></td>
+              <td>Paired phones and computers</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Display</td>
+              <td class="highlight-col"><span class="check">✓</span> <strong>LVGL touchscreen</strong></td>
+              <td>Canvas (A2UI)</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Browser</td>
+              <td class="highlight-col"><span class="check">✓</span> Your own Chrome, through the Browser App</td>
+              <td><span class="check">✓</span> Its own Chrome profile, or yours</td>
+            </tr>
+            <tr>
+              <td class="feature-name">Skills</td>
+              <td class="highlight-col"><span class="check">✓</span> ScriptoHub</td>
+              <td><span class="check">✓</span> ClawHub</td>
             </tr>
           </tbody>
         </table>
@@ -643,6 +681,7 @@ const siIcon = (icon: any) => icon.path;
     padding: 24px;
     backdrop-filter: blur(10px);
     transition: all 0.25s ease;
+    position: relative;
   }
 
   .feature-card:hover {
@@ -687,6 +726,30 @@ const siIcon = (icon: any) => icon.path;
     border-bottom-color: var(--accent-bright);
   }
 
+  .feature-desc code,
+  .comparison-table code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--surface-inset-highlight);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .feature-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: rgba(0, 200, 83, 0.15);
+    color: var(--accent-bright);
+    border: 1px solid rgba(0, 200, 83, 0.3);
+  }
+
   /* Comparison Table */
   .comparison {
     margin-bottom: 72px;
@@ -709,8 +772,12 @@ const siIcon = (icon: any) => icon.path;
   .comparison-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.82rem;
-    white-space: nowrap;
+    font-size: 0.88rem;
+    table-layout: fixed;
+  }
+
+  .comparison-table .col-feature {
+    width: 22%;
   }
 
   .comparison-table thead {
@@ -731,9 +798,27 @@ const siIcon = (icon: any) => icon.path;
   }
 
   .comparison-table td {
-    padding: 12px 16px;
+    padding: 11px 16px;
     border-bottom: 1px solid rgba(136, 146, 176, 0.08);
     color: var(--text-secondary);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .comparison-table .group-row th {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-bright);
+    background: var(--surface-inset-highlight);
+    padding: 10px 16px 8px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .comparison-table tbody tr.group-row:hover {
+    background: none;
   }
 
   .comparison-table tbody tr:last-child td {
@@ -768,36 +853,6 @@ const siIcon = (icon: any) => icon.path;
   .cross {
     color: var(--text-muted);
     margin-right: 4px;
-  }
-
-  .comparison-table code {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    background: var(--surface-inset-highlight);
-    padding: 2px 6px;
-    border-radius: 4px;
-  }
-
-  .approach-tag {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-  }
-
-  .approach-tag.scripted {
-    background: rgba(0, 200, 83, 0.15);
-    color: var(--accent-bright);
-    border: 1px solid rgba(0, 200, 83, 0.3);
-  }
-
-  .approach-tag.compiled {
-    background: rgba(136, 146, 176, 0.12);
-    color: var(--text-muted);
-    border: 1px solid rgba(136, 146, 176, 0.2);
   }
 
   /* PWA Section */
@@ -1046,7 +1101,7 @@ const siIcon = (icon: any) => icon.path;
     }
 
     .comparison-table {
-      font-size: 0.72rem;
+      font-size: 0.78rem;
     }
 
     .comparison-table th,
@@ -1054,9 +1109,8 @@ const siIcon = (icon: any) => icon.path;
       padding: 8px 10px;
     }
 
-    .approach-tag {
-      font-size: 0.65rem;
-      padding: 2px 7px;
+    .comparison-table .col-feature {
+      width: 28%;
     }
 
     .cta-grid {
